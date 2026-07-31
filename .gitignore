@@ -1,0 +1,32 @@
+﻿# STM32 generated build folders
+Debug/
+Release/
+build/
+
+# Compiled outputs
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.lst
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# STM32CubeIDE temporary metadata
+.metadata/
+RemoteSystemsTempFiles/
+
+# Local backup source files
+*_backup.c
+*_backup.h
