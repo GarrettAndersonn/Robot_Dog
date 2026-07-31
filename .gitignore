@@ -1,9 +1,11 @@
-﻿# STM32 generated build folders
+﻿# ================================================================
+# STM32 generated build output
+# ================================================================
+
 Debug/
 Release/
 build/
 
-# Compiled outputs
 *.o
 *.d
 *.su
@@ -15,7 +17,17 @@ build/
 *.list
 *.lst
 
-# Temporary and backup files
+# ================================================================
+# Local build logs
+# ================================================================
+
+build_log.txt
+build_errors.txt
+
+# ================================================================
+# Temporary files
+# ================================================================
+
 *.tmp
 *.bak
 *.swp
@@ -23,10 +35,34 @@ build/
 Thumbs.db
 .DS_Store
 
-# STM32CubeIDE temporary metadata
+# ================================================================
+# Local source-code backups
+# ================================================================
+
+*_backup.c
+*_backup.h
+*.backup
+
+# ================================================================
+# STM32CubeIDE temporary workspace data
+# ================================================================
+
 .metadata/
 RemoteSystemsTempFiles/
 
-# Local backup source files
-*_backup.c
-*_backup.h
+# ================================================================
+# Python temporary files
+# ================================================================
+
+__pycache__/
+*.pyc
+*.pyo
+
+# ================================================================
+# Preserve project configuration
+# ================================================================
+
+!.vscode/
+!.vscode/build.ps1
+!.vscode/flash.ps1
+!.vscode/tasks.json
