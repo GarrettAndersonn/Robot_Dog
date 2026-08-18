@@ -330,6 +330,54 @@ static int16_t Robot_FindChannelIndex(uint8_t channel)
 }
 
 
+static HAL_StatusTypeDef Robot_GetLegChannels(
+    RobotLeg_t leg,
+    uint8_t *hip_channel,
+    uint8_t *upper_channel,
+    uint8_t *knee_channel
+)
+{
+    if ((hip_channel == NULL) ||
+        (upper_channel == NULL) ||
+        (knee_channel == NULL))
+    {
+        return HAL_ERROR;
+    }
+
+    switch (leg)
+    {
+        case ROBOT_LEG_REAR_RIGHT:
+            *hip_channel = RR_HIP_CHANNEL;
+            *upper_channel = RR_UPPER_CHANNEL;
+            *knee_channel = RR_KNEE_CHANNEL;
+            break;
+
+        case ROBOT_LEG_REAR_LEFT:
+            *hip_channel = RL_HIP_CHANNEL;
+            *upper_channel = RL_UPPER_CHANNEL;
+            *knee_channel = RL_KNEE_CHANNEL;
+            break;
+
+        case ROBOT_LEG_FRONT_RIGHT:
+            *hip_channel = FR_HIP_CHANNEL;
+            *upper_channel = FR_UPPER_CHANNEL;
+            *knee_channel = FR_KNEE_CHANNEL;
+            break;
+
+        case ROBOT_LEG_FRONT_LEFT:
+            *hip_channel = FL_HIP_CHANNEL;
+            *upper_channel = FL_UPPER_CHANNEL;
+            *knee_channel = FL_KNEE_CHANNEL;
+            break;
+
+        default:
+            return HAL_ERROR;
+    }
+
+    return HAL_OK;
+}
+
+
 static HAL_StatusTypeDef Robot_InitializeTracking(void)
 {
     HAL_StatusTypeDef status;
@@ -605,6 +653,88 @@ HAL_StatusTypeDef Robot_SetCenterPoseSmooth(
         step_delay_ms
     );
 }
+
+HAL_StatusTypeDef Robot_SetLegPoseSmooth(
+    RobotLeg_t leg,
+    uint16_t hip_us,
+    uint16_t upper_us,
+    uint16_t knee_us,
+    uint16_t step_us,
+    uint32_t step_delay_ms
+)
+{
+    HAL_StatusTypeDef status;
+    uint8_t hip_channel;
+    uint8_t upper_channel;
+    uint8_t knee_channel;
+    int16_t hip_index;
+    int16_t upper_index;
+    int16_t knee_index;
+    uint16_t target_pose_us[ROBOT_SERVO_COUNT];
+
+    if ((hip_us < ROBOT_SERVO_MIN_US) ||
+        (hip_us > ROBOT_SERVO_MAX_US) ||
+        (upper_us < ROBOT_SERVO_MIN_US) ||
+        (upper_us > ROBOT_SERVO_MAX_US) ||
+        (knee_us < ROBOT_SERVO_MIN_US) ||
+        (knee_us > ROBOT_SERVO_MAX_US))
+    {
+        return HAL_ERROR;
+    }
+
+    if (step_us == 0U)
+    {
+        return HAL_ERROR;
+    }
+
+    status = Robot_InitializeTracking();
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    status = Robot_GetLegChannels(
+        leg,
+        &hip_channel,
+        &upper_channel,
+        &knee_channel
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    hip_index = Robot_FindChannelIndex(hip_channel);
+    upper_index = Robot_FindChannelIndex(upper_channel);
+    knee_index = Robot_FindChannelIndex(knee_channel);
+
+    if ((hip_index < 0) ||
+        (upper_index < 0) ||
+        (knee_index < 0))
+    {
+        return HAL_ERROR;
+    }
+
+    for (uint8_t index = 0U;
+         index < ROBOT_SERVO_COUNT;
+         index++)
+    {
+        target_pose_us[index] = current_pose_us[index];
+    }
+
+    target_pose_us[hip_index] = hip_us;
+    target_pose_us[upper_index] = upper_us;
+    target_pose_us[knee_index] = knee_us;
+
+    return Robot_MoveToPoseSmooth(
+        target_pose_us,
+        step_us,
+        step_delay_ms
+    );
+}
+
 HAL_StatusTypeDef Robot_SetFrontRightPrepPoseSmooth(
     uint16_t step_us,
     uint32_t step_delay_ms

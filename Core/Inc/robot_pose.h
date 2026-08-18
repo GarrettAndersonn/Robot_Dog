@@ -5,6 +5,18 @@
 #include <stdint.h>
 
 /* ================================================================
+ * Logical robot leg identifiers
+ * ================================================================ */
+
+typedef enum
+{
+    ROBOT_LEG_REAR_RIGHT = 0,
+    ROBOT_LEG_REAR_LEFT,
+    ROBOT_LEG_FRONT_RIGHT,
+    ROBOT_LEG_FRONT_LEFT
+} RobotLeg_t;
+
+/* ================================================================
  * Basic robot poses
  * ================================================================ */
 
@@ -60,6 +72,24 @@ HAL_StatusTypeDef Robot_SetCenterPoseSmooth(
     uint16_t step_us,
     uint32_t step_delay_ms
 );
+
+/* ================================================================
+ * Generic single-leg motion
+ * ================================================================ */
+
+/*
+ * Smoothly moves one selected leg while preserving the currently
+ * tracked positions of all other installed servos.
+ */
+HAL_StatusTypeDef Robot_SetLegPoseSmooth(
+    RobotLeg_t leg,
+    uint16_t hip_us,
+    uint16_t upper_us,
+    uint16_t knee_us,
+    uint16_t step_us,
+    uint32_t step_delay_ms
+);
+
 /* ================================================================
  * Single-leg testing
  * ================================================================ */
