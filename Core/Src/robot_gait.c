@@ -17,9 +17,15 @@ HAL_StatusTypeDef Robot_GaitStepFrontRight(void)
     HAL_StatusTypeDef status;
 
     /*
-     * Phase 1: Lift the front-right foot.
+     * Phase 1:
+     * Lift the front-right leg using the generic single-leg
+     * motion engine.
      */
-    status = Robot_SetFrontRightLiftPoseSmooth(
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_LIFT_FR_US,
+        FR_UPPER_LIFT_FR_US,
+        FR_KNEE_LIFT_FR_US,
         ROBOT_DEFAULT_STEP_US,
         ROBOT_DEFAULT_STEP_DELAY_MS
     );
@@ -32,9 +38,14 @@ HAL_StatusTypeDef Robot_GaitStepFrontRight(void)
     HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
 
     /*
-     * Phase 2: Move the raised front-right foot forward.
+     * Phase 2:
+     * Swing the raised front-right foot forward.
      */
-    status = Robot_SetFrontRightSwingForwardPoseSmooth(
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_SWING_FR_FORWARD_US,
+        FR_UPPER_SWING_FR_FORWARD_US,
+        FR_KNEE_SWING_FR_FORWARD_US,
         ROBOT_DEFAULT_STEP_US,
         ROBOT_DEFAULT_STEP_DELAY_MS
     );
@@ -47,14 +58,21 @@ HAL_StatusTypeDef Robot_GaitStepFrontRight(void)
     HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
 
     /*
-     * Phase 3: Lower the foot at the calibrated forward position.
+     * Phase 3:
+     * Place the front-right foot at its physically verified
+     * forward location.
      *
-     * Your current calibrated final values are expected to include:
+     * Current verified final values:
      *
+     * CH8  = 1200 us
      * CH9  = 1850 us
      * CH10 = 2000 us
      */
-    status = Robot_SetFrontRightPlaceForwardPoseSmooth(
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_PLACE_FR_FORWARD_US,
+        FR_UPPER_PLACE_FR_FORWARD_US,
+        FR_KNEE_PLACE_FR_FORWARD_US,
         ROBOT_DEFAULT_STEP_US,
         ROBOT_DEFAULT_STEP_DELAY_MS
     );
@@ -68,7 +86,6 @@ HAL_StatusTypeDef Robot_GaitStepFrontRight(void)
 
     return HAL_OK;
 }
-
 
 HAL_StatusTypeDef Robot_GaitRecoverFrontRight(void)
 {
