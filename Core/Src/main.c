@@ -318,6 +318,7 @@ static void Print_Help(void)
     UART_Print("forward           - Shift body weight forward\r\n");
     UART_Print("back              - Shift body weight backward\r\n");
     UART_Print("lift_fr           - Lift the front-right foot\r\n");
+    UART_Print("generic_lift_fr   - Test generic FR leg lift\r\n");
     UART_Print("swing_fr_low      - Move lifted FR foot to low test\r\n");
     UART_Print("swing_fr_high     - Move lifted FR foot to high test\r\n");
     UART_Print("swing_fr_forward  - Swing lifted FR foot forward\r\n");
@@ -661,20 +662,47 @@ static void Process_Serial_Command(void)
         return;
     }
 
-    if (strcmp(rx_line, "lift_fr") == 0)
+  if (strcmp(rx_line, "lift_fr") == 0)
+{
+    UART_Print("Lifting front-right foot...\r\n");
+    if (Robot_SetFrontRightLiftPoseSmooth(
+            ROBOT_DEFAULT_STEP_US,
+            ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
     {
-        UART_Print("Lifting front-right foot...\r\n");
-        if (Robot_SetFrontRightLiftPoseSmooth(
-                ROBOT_DEFAULT_STEP_US,
-                ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
-        {
-            UART_Print("ERROR: Front-right foot lift failed.\r\n\r\n");
-            return;
-        }
-        UART_Print("Front-right foot lift completed.\r\n\r\n");
+        UART_Print("ERROR: Front-right foot lift failed.\r\n\r\n");
+        return;
+    }
+UART_Print("Front-right foot lift completed.\r\n\r\n");
+return;
+}
+
+if (strcmp(rx_line, "generic_lift_fr") == 0)
+{
+    UART_Print(
+        "Testing front-right lift through generic leg engine...\r\n"
+    );
+
+    if (Robot_SetLegPoseSmooth(
+            ROBOT_LEG_FRONT_RIGHT,
+            FR_HIP_LIFT_FR_US,
+            FR_UPPER_LIFT_FR_US,
+            FR_KNEE_LIFT_FR_US,
+            ROBOT_DEFAULT_STEP_US,
+            ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Generic front-right lift failed.\r\n\r\n"
+        );
         return;
     }
 
+    UART_Print(
+        "Generic front-right lift completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "swing_fr_low") == 0)
     if (strcmp(rx_line, "swing_fr_low") == 0)
     {
         UART_Print("Moving lifted front-right foot to low swing...\r\n");
