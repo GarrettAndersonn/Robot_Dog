@@ -133,3 +133,207 @@ HAL_StatusTypeDef Robot_GaitCenter(void)
         ROBOT_DEFAULT_STEP_DELAY_MS
     );
 }
+HAL_StatusTypeDef Robot_GaitTestFrontLeftLift(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Move the body toward the robot's right side.
+     *
+     * This is intended to unload the front-left foot before
+     * removing it from the ground.
+     */
+    status = Robot_SetShiftRightPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Give the chassis time to physically settle before lifting.
+     */
+    HAL_Delay(400U);
+
+    /*
+     * Phase 2:
+     * Lift only the front-left leg.
+     *
+     * Robot_SetLegPoseSmooth() begins from the currently tracked
+     * robot pose, so the other three legs remain in the right-shift
+     * support position.
+     *
+     * FL lift values are still experimental.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_LIFT_TEST_US,
+        FL_UPPER_LIFT_TEST_US,
+        FL_KNEE_LIFT_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}
+
+HAL_StatusTypeDef Robot_GaitTestFrontLeftSwing(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Shift body weight to the right to unload the front-left leg.
+     */
+    status = Robot_SetShiftRightPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(400U);
+
+    /*
+     * Phase 2:
+     * Lift the front-left leg using the physically successful
+     * provisional lift values.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_LIFT_TEST_US,
+        FL_UPPER_LIFT_TEST_US,
+        FL_KNEE_LIFT_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 3:
+     * Swing the lifted front-left leg forward.
+     *
+     * These forward-swing values are still experimental.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_SWING_FORWARD_TEST_US,
+        FL_UPPER_SWING_FORWARD_TEST_US,
+        FL_KNEE_SWING_FORWARD_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}
+
+HAL_StatusTypeDef Robot_GaitTestFrontLeftStep(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Shift body weight to the right.
+     */
+    status = Robot_SetShiftRightPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(400U);
+
+    /*
+     * Phase 2:
+     * Lift the front-left leg.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_LIFT_TEST_US,
+        FL_UPPER_LIFT_TEST_US,
+        FL_KNEE_LIFT_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 3:
+     * Swing the lifted front-left leg forward.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_SWING_FORWARD_TEST_US,
+        FL_UPPER_SWING_FORWARD_TEST_US,
+        FL_KNEE_SWING_FORWARD_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 4:
+     * Lower the front-left foot at the provisional
+     * forward-placement position.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_PLACE_FORWARD_TEST_US,
+        FL_UPPER_PLACE_FORWARD_TEST_US,
+        FL_KNEE_PLACE_FORWARD_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}

@@ -321,6 +321,12 @@ static void Print_Help(void)
     UART_Print("generic_lift_fr   - Test generic FR leg lift\r\n");
     UART_Print("generic_swing_fr  - Test generic FR forward swing\r\n");
     UART_Print("generic_place_fr  - Test generic FR forward placement\r\n");
+    UART_Print("generic_lift_fl   - Test mirrored FL leg lift\r\n");
+    UART_Print("generic_swing_fl  - Test mirrored FL forward swing\r\n");
+    UART_Print("generic_place_fl  - Test mirrored FL forward placement\r\n");
+    UART_Print("test_lift_fl      - Shift right then lift FL\r\n");
+    UART_Print("test_swing_fl     - Shift right lift and swing FL\r\n");
+    UART_Print("test_step_fl      - Execute provisional complete FL step\r\n");
     UART_Print("swing_fr_low      - Move lifted FR foot to low test\r\n");
     UART_Print("swing_fr_high     - Move lifted FR foot to high test\r\n");
     UART_Print("swing_fr_forward  - Swing lifted FR foot forward\r\n");
@@ -753,6 +759,144 @@ if (strcmp(rx_line, "generic_place_fr") == 0)
 
     UART_Print(
         "Generic front-right forward placement completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "generic_lift_fl") == 0)
+{
+    UART_Print(
+        "Testing mirrored front-left lift...\r\n"
+    );
+
+    if (Robot_SetLegPoseSmooth(
+            ROBOT_LEG_FRONT_LEFT,
+            FL_HIP_LIFT_TEST_US,
+            FL_UPPER_LIFT_TEST_US,
+            FL_KNEE_LIFT_TEST_US,
+            ROBOT_DEFAULT_STEP_US,
+            ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Mirrored front-left lift failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Mirrored front-left lift completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "generic_swing_fl") == 0)
+{
+    UART_Print(
+        "Testing mirrored front-left forward swing...\r\n"
+    );
+
+    if (Robot_SetLegPoseSmooth(
+            ROBOT_LEG_FRONT_LEFT,
+            FL_HIP_SWING_FORWARD_TEST_US,
+            FL_UPPER_SWING_FORWARD_TEST_US,
+            FL_KNEE_SWING_FORWARD_TEST_US,
+            ROBOT_DEFAULT_STEP_US,
+            ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Mirrored front-left forward swing failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Mirrored front-left forward swing completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "generic_place_fl") == 0)
+{
+    UART_Print(
+        "Testing mirrored front-left forward placement...\r\n"
+    );
+
+    if (Robot_SetLegPoseSmooth(
+            ROBOT_LEG_FRONT_LEFT,
+            FL_HIP_PLACE_FORWARD_TEST_US,
+            FL_UPPER_PLACE_FORWARD_TEST_US,
+            FL_KNEE_PLACE_FORWARD_TEST_US,
+            ROBOT_DEFAULT_STEP_US,
+            ROBOT_DEFAULT_STEP_DELAY_MS) != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Mirrored front-left forward placement failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Mirrored front-left forward placement completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_lift_fl") == 0)
+{
+    UART_Print(
+        "Shifting weight right and testing front-left lift...\r\n"
+    );
+
+    if (Robot_GaitTestFrontLeftLift() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Front-left support/lift test failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Front-left support/lift test completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_swing_fl") == 0)
+{
+    UART_Print(
+        "Shifting weight right, lifting, and swinging front-left leg...\r\n"
+    );
+
+    if (Robot_GaitTestFrontLeftSwing() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Front-left support/lift/swing test failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Front-left support/lift/swing test completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_step_fl") == 0)
+{
+    UART_Print(
+        "Executing provisional complete front-left step...\r\n"
+    );
+
+    if (Robot_GaitTestFrontLeftStep() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Front-left complete step test failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Front-left complete step test completed.\r\n\r\n"
     );
     return;
 }

@@ -334,4 +334,51 @@
 #define FL_UPPER_PLACE_FR_FORWARD_US   FL_UPPER_READY_US
 #define FL_KNEE_PLACE_FR_FORWARD_US    FL_KNEE_READY_US
 
+/* ================================================================
+ * Front-left mirrored gait TEST values
+ * ================================================================
+ *
+ * IMPORTANT:
+ * These values are derived by mirroring the physically verified
+ * front-right gait deltas around the front-left ready pose.
+ *
+ * They are TEST values only until physically verified.
+ *
+ * Front-left ready:
+ *   CH12 hip   = 1200 us
+ *   CH13 upper = 1000 us
+ *   CH14 knee  = 1600 us
+ */
+
+/* ------------------------------------------------
+ * Front-left lift candidate
+ *
+ * Mirrored from FR lift:
+ *   hip delta   =    0 us
+ *   upper delta = +200 us
+ *   knee delta  = +600 us
+ * ------------------------------------------------ */
+#define FL_HIP_LIFT_TEST_US            1200U
+#define FL_UPPER_LIFT_TEST_US          1200U
+#define FL_KNEE_LIFT_TEST_US           2200U
+
+/* ------------------------------------------------
+ * Front-left forward-swing candidate
+ *
+ * Mirrored from FR lift -> forward-swing movement.
+ * ------------------------------------------------ */
+#define FL_HIP_SWING_FORWARD_TEST_US   1200U
+#define FL_UPPER_SWING_FORWARD_TEST_US 650U
+#define FL_KNEE_SWING_FORWARD_TEST_US  2150U
+
+/* ------------------------------------------------
+ * Front-left forward-placement candidate
+ *
+ * Mirrored from the verified FR forward-placement
+ * displacement relative to that leg's ready pose.
+ * ------------------------------------------------ */
+#define FL_HIP_PLACE_FORWARD_TEST_US   1000U
+#define FL_UPPER_PLACE_FORWARD_TEST_US 1150U
+#define FL_KNEE_PLACE_FORWARD_TEST_US  1000U
+
 #endif /* INC_ROBOT_CONFIG_H_ */
