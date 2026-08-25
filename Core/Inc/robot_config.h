@@ -380,5 +380,151 @@
 #define FL_HIP_PLACE_FORWARD_TEST_US   1000U
 #define FL_UPPER_PLACE_FORWARD_TEST_US 1150U
 #define FL_KNEE_PLACE_FORWARD_TEST_US  1000U
+/* ================================================================
+ * Rear-right gait TEST values
+ * ================================================================
+ *
+ * These values are provisional starting points derived from the
+ * verified front-leg gait patterns and the physically measured
+ * rear-right servo directions.
+ *
+ * Rear-right ready:
+ *   CH0 hip   = 1725 us
+ *   CH1 upper = 2000 us
+ *   CH2 knee  = 1300 us
+ *
+ * IMPORTANT:
+ * These are TEST values only until physically verified.
+ */
+
+/* Rear-right lift candidate */
+#define RR_HIP_LIFT_TEST_US            1725U
+#define RR_UPPER_LIFT_TEST_US          2200U
+#define RR_KNEE_LIFT_TEST_US           1100U
+
+/* Rear-right forward-swing candidate */
+#define RR_HIP_SWING_FORWARD_TEST_US   1725U
+#define RR_UPPER_SWING_FORWARD_TEST_US 2350U
+#define RR_KNEE_SWING_FORWARD_TEST_US  750U
+
+/* Rear-right forward-placement candidate */
+#define RR_HIP_PLACE_FORWARD_TEST_US   1925U
+#define RR_UPPER_PLACE_FORWARD_TEST_US 1850U
+#define RR_KNEE_PLACE_FORWARD_TEST_US  1900U
+
+/* ================================================================
+ * Rear-right support/preparation TEST values
+ * ================================================================
+ *
+ * Goal:
+ * Unload the rear-right leg before lifting it.
+ *
+ * Starting point is the existing LEFT weight-shift pose.
+ * Additional small changes bias the front support legs so the
+ * body is carried farther away from the rear-right corner.
+ *
+ * IMPORTANT:
+ * These are experimental support values only.
+ */
+
+/*
+ * Front-right support adjustment.
+ *
+ * Keep hip and upper joint at the existing left-shift values.
+ * Extend the front-right knee slightly farther than the normal
+ * left-shift position.
+ */
+#define FR_HIP_PREP_RR_TEST_US         FR_HIP_SHIFT_LEFT_US
+#define FR_UPPER_PREP_RR_TEST_US       FR_UPPER_SHIFT_LEFT_US
+#define FR_KNEE_PREP_RR_TEST_US        1700U
+
+/*
+ * Front-left support adjustment.
+ *
+ * Your physical mapping showed:
+ *   CH12 lower = outward
+ *   CH13 lower = forward
+ *
+ * Therefore use only small changes from the left-shift support
+ * position so FL moves slightly outward and forward.
+ */
+#define FL_HIP_PREP_RR_TEST_US         1150U
+#define FL_UPPER_PREP_RR_TEST_US       950U
+#define FL_KNEE_PREP_RR_TEST_US        FL_KNEE_SHIFT_LEFT_US
+
+/* ================================================================
+ * Rear-right verified support and lift pose
+ * ================================================================ */
+
+/* Rear-left support during RR lift */
+#define RL_HIP_SUPPORT_RR_US           1370U
+#define RL_UPPER_SUPPORT_RR_US         1300U
+#define RL_KNEE_SUPPORT_RR_US          1600U
+
+/* Front-right support during RR lift */
+#define FR_HIP_SUPPORT_RR_US           1200U
+#define FR_UPPER_SUPPORT_RR_US         1700U
+#define FR_KNEE_SUPPORT_RR_US          1700U
+
+/* Front-left support during RR lift */
+#define FL_HIP_SUPPORT_RR_US           1100U
+#define FL_UPPER_SUPPORT_RR_US         950U
+#define FL_KNEE_SUPPORT_RR_US          1200U
+
+/* Rear-right verified lift */
+#define RR_HIP_LIFT_RR_US              1725U
+#define RR_UPPER_LIFT_RR_US            2200U
+#define RR_KNEE_LIFT_RR_US             700U
+
+/* ================================================================
+ * Rear-right verified support, lift, and forward-swing values
+ * ================================================================
+ *
+ * These values were physically verified on the robot.
+ *
+ * IMPORTANT:
+ * These values are specific to the RR gait sequence.
+ * They do not replace standing or ready calibration.
+ */
+
+/* ------------------------------------------------
+ * Rear-left support during RR motion
+ * ------------------------------------------------ */
+#define RL_HIP_SUPPORT_RR_US           1370U
+#define RL_UPPER_SUPPORT_RR_US         1300U
+#define RL_KNEE_SUPPORT_RR_US          1600U
+
+/* ------------------------------------------------
+ * Front-right support during RR motion
+ * ------------------------------------------------ */
+#define FR_HIP_SUPPORT_RR_US           1200U
+#define FR_UPPER_SUPPORT_RR_US         1700U
+#define FR_KNEE_SUPPORT_RR_US          1700U
+
+/* ------------------------------------------------
+ * Front-left support during RR motion
+ * ------------------------------------------------ */
+#define FL_HIP_SUPPORT_RR_US           1100U
+#define FL_UPPER_SUPPORT_RR_US         950U
+#define FL_KNEE_SUPPORT_RR_US          1200U
+
+/* ------------------------------------------------
+ * Rear-right verified lifted position
+ * ------------------------------------------------ */
+#define RR_HIP_LIFT_RR_US              1725U
+#define RR_UPPER_LIFT_RR_US            2200U
+#define RR_KNEE_LIFT_RR_US             700U
+
+/* ------------------------------------------------
+ * Rear-right verified forward-swing position
+ * ------------------------------------------------
+ *
+ * CH1 = 2500 us was physically verified.
+ * This is also the configured maximum pulse value,
+ * so do not increase it further.
+ */
+#define RR_HIP_SWING_RR_FORWARD_US     1725U
+#define RR_UPPER_SWING_RR_FORWARD_US   2500U
+#define RR_KNEE_SWING_RR_FORWARD_US    700U
 
 #endif /* INC_ROBOT_CONFIG_H_ */

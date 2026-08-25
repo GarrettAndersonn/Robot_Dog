@@ -327,6 +327,8 @@ static void Print_Help(void)
     UART_Print("test_lift_fl      - Shift right then lift FL\r\n");
     UART_Print("test_swing_fl     - Shift right lift and swing FL\r\n");
     UART_Print("test_step_fl      - Execute provisional complete FL step\r\n");
+    UART_Print("test_lift_rr      - Shift left then lift RR\r\n");
+    UART_Print("test_swing_rr     - Support lift and swing RR forward\r\n");
     UART_Print("swing_fr_low      - Move lifted FR foot to low test\r\n");
     UART_Print("swing_fr_high     - Move lifted FR foot to high test\r\n");
     UART_Print("swing_fr_forward  - Swing lifted FR foot forward\r\n");
@@ -897,6 +899,46 @@ if (strcmp(rx_line, "test_step_fl") == 0)
 
     UART_Print(
         "Front-left complete step test completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_lift_rr") == 0)
+{
+    UART_Print(
+        "Shifting weight left and testing rear-right lift...\r\n"
+    );
+
+    if (Robot_GaitTestRearRightLift() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Rear-right support/lift test failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Rear-right support/lift test completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_swing_rr") == 0)
+{
+    UART_Print(
+        "Establishing support, lifting, and swinging rear-right leg...\r\n"
+    );
+
+    if (Robot_GaitTestRearRightSwing() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Rear-right support/lift/swing test failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Rear-right support/lift/swing test completed.\r\n\r\n"
     );
     return;
 }

@@ -46,16 +46,26 @@ HAL_StatusTypeDef Robot_GaitTestFrontLeftLift(void);
  * This is not yet a complete front-left step.
  */
 HAL_StatusTypeDef Robot_GaitTestFrontLeftSwing(void);
+HAL_StatusTypeDef Robot_GaitTestFrontLeftStep(void);
 
 /*
- * Experimental complete front-left step.
+ * Experimental rear-right support and lift test.
  *
  * Sequence:
- * 1. Shift body weight right
- * 2. Lift front-left leg
- * 3. Swing front-left leg forward
- * 4. Place front-left foot forward
+ * 1. Shift body weight left
+ * 2. Allow chassis to settle
+ * 3. Lift only rear-right leg
  */
-HAL_StatusTypeDef Robot_GaitTestFrontLeftStep(void);
+HAL_StatusTypeDef Robot_GaitTestRearRightLift(void);
+
+/*
+ * Rear-right support/lift test.
+ */
+HAL_StatusTypeDef Robot_GaitTestRearRightLift(void);
+
+/*
+ * Rear-right support, lift, and forward-swing test.
+ */
+HAL_StatusTypeDef Robot_GaitTestRearRightSwing(void);
 
 #endif /* INC_ROBOT_GAIT_H_ */

@@ -337,3 +337,245 @@ HAL_StatusTypeDef Robot_GaitTestFrontLeftStep(void)
 
     return HAL_OK;
 }
+HAL_StatusTypeDef Robot_GaitTestRearRightLift(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Begin with the existing left weight shift.
+     *
+     * This moves the body away from the rear-right side before
+     * making any additional support-leg corrections.
+     */
+    status = Robot_SetShiftLeftPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(300U);
+
+    /*
+     * Phase 2:
+     * Extend the front-right support leg slightly farther.
+     *
+     * Robot_SetLegPoseSmooth() preserves every other currently
+     * tracked servo position.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_PREP_RR_TEST_US,
+        FR_UPPER_PREP_RR_TEST_US,
+        FR_KNEE_PREP_RR_TEST_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(200U);
+
+    /*
+     * Phase 3:
+     * Move the front-left support leg slightly outward and
+     * forward.
+     *
+     * Physical FL direction mapping:
+     *   lower CH12 = outward
+     *   lower CH13 = forward
+     */
+   /* Rear-left support */
+status = Robot_SetLegPoseSmooth(
+    ROBOT_LEG_REAR_LEFT,
+    RL_HIP_SUPPORT_RR_US,
+    RL_UPPER_SUPPORT_RR_US,
+    RL_KNEE_SUPPORT_RR_US,
+    ROBOT_DEFAULT_STEP_US,
+    ROBOT_DEFAULT_STEP_DELAY_MS
+);
+
+if (status != HAL_OK)
+{
+    return status;
+}
+
+/* Front-right support */
+status = Robot_SetLegPoseSmooth(
+    ROBOT_LEG_FRONT_RIGHT,
+    FR_HIP_SUPPORT_RR_US,
+    FR_UPPER_SUPPORT_RR_US,
+    FR_KNEE_SUPPORT_RR_US,
+    ROBOT_DEFAULT_STEP_US,
+    ROBOT_DEFAULT_STEP_DELAY_MS
+);
+
+if (status != HAL_OK)
+{
+    return status;
+}
+
+/* Front-left support */
+status = Robot_SetLegPoseSmooth(
+    ROBOT_LEG_FRONT_LEFT,
+    FL_HIP_SUPPORT_RR_US,
+    FL_UPPER_SUPPORT_RR_US,
+    FL_KNEE_SUPPORT_RR_US,
+    ROBOT_DEFAULT_STEP_US,
+    ROBOT_DEFAULT_STEP_DELAY_MS
+);
+
+if (status != HAL_OK)
+{
+    return status;
+}
+
+HAL_Delay(500U);
+
+/* Rear-right lift */
+status = Robot_SetLegPoseSmooth(
+    ROBOT_LEG_REAR_RIGHT,
+    RR_HIP_LIFT_RR_US,
+    RR_UPPER_LIFT_RR_US,
+    RR_KNEE_LIFT_RR_US,
+    ROBOT_DEFAULT_STEP_US,
+    ROBOT_DEFAULT_STEP_DELAY_MS
+);
+
+if (status != HAL_OK)
+{
+    return status;
+}
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}
+
+HAL_StatusTypeDef Robot_GaitTestRearRightSwing(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Start from the known ready pose.
+     */
+    status = Robot_SetReadyPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(250U);
+
+    /*
+     * Phase 2:
+     * Move rear-left into the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_LEFT,
+        RL_HIP_SUPPORT_RR_US,
+        RL_UPPER_SUPPORT_RR_US,
+        RL_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 3:
+     * Move front-right into the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_SUPPORT_RR_US,
+        FR_UPPER_SUPPORT_RR_US,
+        FR_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 4:
+     * Move front-left into the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_SUPPORT_RR_US,
+        FL_UPPER_SUPPORT_RR_US,
+        FL_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Let the robot settle onto the three support legs.
+     */
+    HAL_Delay(500U);
+
+    /*
+     * Phase 5:
+     * Lift the rear-right leg.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_LIFT_RR_US,
+        RR_UPPER_LIFT_RR_US,
+        RR_KNEE_LIFT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 6:
+     * Swing the lifted rear-right leg forward.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_SWING_RR_FORWARD_US,
+        RR_UPPER_SWING_RR_FORWARD_US,
+        RR_KNEE_SWING_RR_FORWARD_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}
