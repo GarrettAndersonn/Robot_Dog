@@ -527,4 +527,17 @@
 #define RR_UPPER_SWING_RR_FORWARD_US   2500U
 #define RR_KNEE_SWING_RR_FORWARD_US    700U
 
+/* ------------------------------------------------
+ * Rear-right verified forward placement position
+ * ------------------------------------------------
+ *
+ * Physically verified final planted RR position.
+ *
+ * This position was experimentally determined after
+ * the verified RR forward swing.
+ */
+#define RR_HIP_PLACE_RR_FORWARD_US     1800U
+#define RR_UPPER_PLACE_RR_FORWARD_US   2100U
+#define RR_KNEE_PLACE_RR_FORWARD_US    1700U
+
 #endif /* INC_ROBOT_CONFIG_H_ */

@@ -579,3 +579,151 @@ HAL_StatusTypeDef Robot_GaitTestRearRightSwing(void)
 
     return HAL_OK;
 }
+
+HAL_StatusTypeDef Robot_GaitTestRearRightStep(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Begin from the known ready pose.
+     */
+    status = Robot_SetReadyPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(250U);
+
+    /*
+     * Phase 2:
+     * Rear-left moves to the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_LEFT,
+        RL_HIP_SUPPORT_RR_US,
+        RL_UPPER_SUPPORT_RR_US,
+        RL_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 3:
+     * Front-right moves to the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_SUPPORT_RR_US,
+        FR_UPPER_SUPPORT_RR_US,
+        FR_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 4:
+     * Front-left moves to the verified RR support pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_SUPPORT_RR_US,
+        FL_UPPER_SUPPORT_RR_US,
+        FL_KNEE_SUPPORT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Allow the robot to settle on the three support legs.
+     */
+    HAL_Delay(500U);
+
+    /*
+     * Phase 5:
+     * Lift rear-right using the verified lift pose.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_LIFT_RR_US,
+        RR_UPPER_LIFT_RR_US,
+        RR_KNEE_LIFT_RR_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 6:
+     * Swing rear-right forward.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_SWING_RR_FORWARD_US,
+        RR_UPPER_SWING_RR_FORWARD_US,
+        RR_KNEE_SWING_RR_FORWARD_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    /*
+     * Phase 7:
+     * Place rear-right at the physically verified
+     * forward planted position.
+     *
+     * Verified:
+     * CH0 = 1800 us
+     * CH1 = 2100 us
+     * CH2 = 1700 us
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_PLACE_RR_FORWARD_US,
+        RR_UPPER_PLACE_RR_FORWARD_US,
+        RR_KNEE_PLACE_RR_FORWARD_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}

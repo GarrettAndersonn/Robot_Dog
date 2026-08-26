@@ -329,6 +329,7 @@ static void Print_Help(void)
     UART_Print("test_step_fl      - Execute provisional complete FL step\r\n");
     UART_Print("test_lift_rr      - Shift left then lift RR\r\n");
     UART_Print("test_swing_rr     - Support lift and swing RR forward\r\n");
+    UART_Print("test_step_rr      - Execute complete verified RR step\r\n");
     UART_Print("swing_fr_low      - Move lifted FR foot to low test\r\n");
     UART_Print("swing_fr_high     - Move lifted FR foot to high test\r\n");
     UART_Print("swing_fr_forward  - Swing lifted FR foot forward\r\n");
@@ -939,6 +940,26 @@ if (strcmp(rx_line, "test_swing_rr") == 0)
 
     UART_Print(
         "Rear-right support/lift/swing test completed.\r\n\r\n"
+    );
+    return;
+}
+
+if (strcmp(rx_line, "test_step_rr") == 0)
+{
+    UART_Print(
+        "Executing complete verified rear-right step...\r\n"
+    );
+
+    if (Robot_GaitTestRearRightStep() != HAL_OK)
+    {
+        UART_Print(
+            "ERROR: Rear-right complete step failed.\r\n\r\n"
+        );
+        return;
+    }
+
+    UART_Print(
+        "Rear-right complete step completed.\r\n\r\n"
     );
     return;
 }
