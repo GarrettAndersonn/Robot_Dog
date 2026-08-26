@@ -540,4 +540,44 @@
 #define RR_UPPER_PLACE_RR_FORWARD_US   2100U
 #define RR_KNEE_PLACE_RR_FORWARD_US    1700U
 
+/* ================================================================
+ * Rear-left verified support and lift pose
+ * ================================================================
+ *
+ * Physically verified configuration that allows the rear-left
+ * leg to lift while the robot supports its own weight.
+ *
+ * IMPORTANT:
+ * These values are specific to the RL gait sequence.
+ * They do NOT replace standing or ready calibration.
+ */
+
+/* ------------------------------------------------
+ * Rear-right support during RL lift
+ * ------------------------------------------------ */
+#define RR_HIP_SUPPORT_RL_US           1800U
+#define RR_UPPER_SUPPORT_RL_US         2000U
+#define RR_KNEE_SUPPORT_RL_US          1100U
+
+/* ------------------------------------------------
+ * Front-right support during RL lift
+ * ------------------------------------------------ */
+#define FR_HIP_SUPPORT_RL_US           1200U
+#define FR_UPPER_SUPPORT_RL_US         2000U
+#define FR_KNEE_SUPPORT_RL_US          1600U
+
+/* ------------------------------------------------
+ * Front-left support during RL lift
+ * ------------------------------------------------ */
+#define FL_HIP_SUPPORT_RL_US           1200U
+#define FL_UPPER_SUPPORT_RL_US         1100U
+#define FL_KNEE_SUPPORT_RL_US          1600U
+
+/* ------------------------------------------------
+ * Rear-left verified lifted position
+ * ------------------------------------------------ */
+#define RL_HIP_LIFT_RL_US              1370U
+#define RL_UPPER_LIFT_RL_US            750U
+#define RL_KNEE_LIFT_RL_US             2300U
+
 #endif /* INC_ROBOT_CONFIG_H_ */

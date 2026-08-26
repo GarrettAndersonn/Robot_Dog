@@ -727,3 +727,108 @@ HAL_StatusTypeDef Robot_GaitTestRearRightStep(void)
 
     return HAL_OK;
 }
+
+HAL_StatusTypeDef Robot_GaitTestRearLeftLift(void)
+{
+    HAL_StatusTypeDef status;
+
+    /*
+     * Phase 1:
+     * Begin from the known ready pose.
+     */
+    status = Robot_SetReadyPoseSmooth(
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(250U);
+
+    /*
+     * Phase 2:
+     * Move rear-right into the physically verified
+     * rear-left support position.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_RIGHT,
+        RR_HIP_SUPPORT_RL_US,
+        RR_UPPER_SUPPORT_RL_US,
+        RR_KNEE_SUPPORT_RL_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 3:
+     * Move front-right into the physically verified
+     * rear-left support position.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_RIGHT,
+        FR_HIP_SUPPORT_RL_US,
+        FR_UPPER_SUPPORT_RL_US,
+        FR_KNEE_SUPPORT_RL_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Phase 4:
+     * Move front-left into the physically verified
+     * rear-left support position.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_FRONT_LEFT,
+        FL_HIP_SUPPORT_RL_US,
+        FL_UPPER_SUPPORT_RL_US,
+        FL_KNEE_SUPPORT_RL_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    /*
+     * Give the chassis time to settle onto RR + FR + FL.
+     */
+    HAL_Delay(500U);
+
+    /*
+     * Phase 5:
+     * Lift rear-left using the physically verified values.
+     */
+    status = Robot_SetLegPoseSmooth(
+        ROBOT_LEG_REAR_LEFT,
+        RL_HIP_LIFT_RL_US,
+        RL_UPPER_LIFT_RL_US,
+        RL_KNEE_LIFT_RL_US,
+        ROBOT_DEFAULT_STEP_US,
+        ROBOT_DEFAULT_STEP_DELAY_MS
+    );
+
+    if (status != HAL_OK)
+    {
+        return status;
+    }
+
+    HAL_Delay(ROBOT_GAIT_PHASE_DELAY_MS);
+
+    return HAL_OK;
+}
