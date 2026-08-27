@@ -91,4 +91,15 @@ HAL_StatusTypeDef Robot_GaitTestRearRightStep(void);
  */
 HAL_StatusTypeDef Robot_GaitTestRearLeftLift(void);
 
+/*
+ * Complete rear-left test step.
+ *
+ * Sequence:
+ * 1. Establish verified RL support pose
+ * 2. Lift RL
+ * 3. Swing RL forward
+ * 4. Place RL forward
+ */
+HAL_StatusTypeDef Robot_GaitTestRearLeftStep(void);
+
 #endif /* INC_ROBOT_GAIT_H_ */

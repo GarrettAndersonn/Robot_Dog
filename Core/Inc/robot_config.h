@@ -580,4 +580,18 @@
 #define RL_UPPER_LIFT_RL_US            750U
 #define RL_KNEE_LIFT_RL_US             2300U
 
+/* ------------------------------------------------
+ * Rear-left verified forward swing position
+ * ------------------------------------------------ */
+#define RL_HIP_SWING_RL_FORWARD_US     1370U
+#define RL_UPPER_SWING_RL_FORWARD_US   800U
+#define RL_KNEE_SWING_RL_FORWARD_US    2300U
+
+/* ------------------------------------------------
+ * Rear-left verified forward placement position
+ * ------------------------------------------------ */
+#define RL_HIP_PLACE_RL_FORWARD_US     1370U
+#define RL_UPPER_PLACE_RL_FORWARD_US   800U
+#define RL_KNEE_PLACE_RL_FORWARD_US    1700U
+
 #endif /* INC_ROBOT_CONFIG_H_ */
